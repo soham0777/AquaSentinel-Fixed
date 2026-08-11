@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSentinel-Fixed | Stationary Water Quality Monitoring Station</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h2>AquaSentinel</h2>
+                    <span class="badge-fixed">STATIONARY V1 PRODUCTION FROZEN</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#twin" class="nav-item active" data-tab="twin">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+                    Digital Twin & Draft (49.2mm)
+                </a>
+                <a href="#telemetry" class="nav-item" data-tab="telemetry">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                    Live Telemetry & Vented Level
+                </a>
+                <a href="#health" class="nav-item" data-tab="health">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Sensor Health & Biofouling
+                </a>
+                <a href="#wqi" class="nav-item" data-tab="wqi">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    WQI Analysis Engine
+                </a>
+                <a href="#sdlogs" class="nav-item" data-tab="sdlogs">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    MicroSD Data Logs
+                </a>
+                <a href="#config" class="nav-item" data-tab="config">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Modelled Autonomy & Pole Stress
+                </a>
+            </nav>
+
+            <div class="system-status-card">
+                <div class="status-indicator online"></div>
+                <div class="status-info">
+                    <span class="status-label">Station Mode</span>
+                    <span class="status-val">Pole-Anchored Float</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1 id="tab-title">Station Digital Twin</h1>
+                    <p class="subtitle">Fixed Pole-Guided Buoyant Sensing Platform (Final Production Engineering Frozen)</p>
+                </div>
+                <div class="header-actions">
+                    <div class="telemetry-badge">
+                        <span class="pulse-dot"></span>
+                        Sampling: 15-Min Duty Cycle
+                    </div>
+                    <button class="btn btn-primary" id="btn-simulate">Simulate Cycle</button>
+                </div>
+            </header>
+
+            <!-- TAB 1: DIGITAL TWIN SCHEMATIC -->
+            <section class="tab-pane active" id="pane-twin">
+                <div class="twin-grid">
+                    <!-- Interactive Schematic Canvas -->
+                    <div class="card twin-canvas-card">
+                        <div class="card-header">
+                            <h3>Interactive Structural Schematic</h3>
+                            <span class="badge">Hover elements to inspect</span>
+                        </div>
+                        <div class="canvas-container">
+                            <svg id="schematic-svg" viewBox="0 0 800 600">
+                                <!-- Water Background -->
+                                <rect x="0" y="284" width="800" height="316" fill="url(#waterGrad)" opacity="0.6"/>
+                                <path id="water-line" d="M 0 284 Q 200 280, 400 284 T 800 284 V 600 H 0 Z" fill="#0284c7" opacity="0.35"/>
+                                <text x="660" y="276" class="svg-water-label">WATERLINE (DRAFT = 49.2mm / 44.7%)</text>
+
+                                <!-- Top Mechanical Hard Stop -->
+                                <g id="group-top-stop" class="interactive-part" data-name="Top Mechanical Hard Stop" data-desc="316L SS split collar with EPDM rubber bumper clamp installed at top limit. Prevents carriage detachment during extreme flood surge events.">
+                                    <rect x="125" y="70" width="70" height="20" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                                    <text x="50" y="85" fill="#f59e0b" font-weight="600" font-size="11">TOP HARD STOP</text>
+                                </g>
+
+                                <!-- 316L Stainless Steel Guide Pole -->
+                                <g id="group-pole" class="interactive-part" data-name="316L Guide Pole (50mm OD)" data-desc="50mm OD Rigid 316L SS pole (3mm wall). Hydrodynamic Drag = 170N @ 2.0m/s flow; Cantilever Bending Stress = 60.7 MPa (Safety Factor SF = 4.78x).">
+                                    <rect x="140" y="40" width="40" height="520" fill="url(#metalGrad)" stroke="#475569" stroke-width="2"/>
+                                    <line x1="160" y1="40" x2="160" y2="560" stroke="#94a3b8" stroke-dasharray="4,4"/>
+                                    <text x="70" y="320" class="svg-part-label">316L Guide Pole</text>
+                                </g>
+
+                                <!-- Bottom Mechanical Hard Stop -->
+                                <g id="group-bottom-stop" class="interactive-part" data-name="Bottom Mechanical Hard Stop" data-desc="316L SS split collar with EPDM rubber bumper clamp installed at bottom travel limit.">
+                                    <rect x="125" y="520" width="70" height="20" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                                    <text x="35" y="535" fill="#f59e0b" font-weight="600" font-size="11">BOTTOM HARD STOP</text>
+                                </g>
+
+                                <!-- Anti-Rotation Sliding Carriage & Sacrificial Shear Pins -->
+                                <g id="group-carriage" class="interactive-part" data-name="Anti-Rotation Carriage & Shear Pins" data-desc="Dual Delrin sliding sleeve with sealed bearings + 6mm Delrin shear pins (1.2kN breakaway protection against floating logs).">
+                                    <rect x="130" y="210" width="60" height="90" rx="6" fill="#334155" stroke="#f59e0b" stroke-width="2"/>
+                                    <circle cx="140" cy="230" r="5" fill="#f59e0b"/>
+                                    <circle cx="180" cy="230" r="5" fill="#f59e0b"/>
+                                    <circle cx="140" cy="280" r="5" fill="#f59e0b"/>
+                                    <circle cx="180" cy="280" r="5" fill="#f59e0b"/>
+                                </g>
+
+                                <!-- Catamaran HDPE Pontoons -->
+                                <g id="group-pontoons" class="interactive-part" data-name="Twin HDPE Pontoons" data-desc="Dual 110mm UV-resistant HDPE pipes (1.2m length). Total Max Volume = 22.81L. Theoretical Static Draft = 49.2mm (44.7% submergence) for 9.88kg loaded mass.">
+                                    <rect x="220" y="240" width="220" height="80" rx="40" fill="url(#hdpeGrad)" stroke="#0284c7" stroke-width="3"/>
+                                    <rect x="490" y="240" width="220" height="80" rx="40" fill="url(#hdpeGrad)" stroke="#0284c7" stroke-width="3"/>
+                                    <text x="290" y="285" class="svg-part-label-white">HDPE Pontoon L</text>
+                                    <text x="560" y="285" class="svg-part-label-white">HDPE Pontoon R</text>
+                                </g>
+
+                                <!-- Aluminum Cross-Frame & Deck -->
+                                <line x1="190" y1="240" x2="720" y2="240" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+
+                                <!-- IP68 Waterproof Electronics Enclosure (Dry Zone) -->
+                                <g id="group-enclosure" class="interactive-part" data-name="IP68 Electronics Box & Power Cascade" data-desc="NEMA 4X box rated 1.0m 24h immersion. Houses ESP32-S3, 12.8V 6Ah LiFePO4 battery, 4S MPPT charger, TPS5430 5V 3A buck, B0505S-1W, and TPS7A20 precision LDO.">
+                                    <rect x="330" y="100" width="260" height="130" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+                                    <text x="360" y="125" fill="#38bdf8" font-weight="600" font-size="12">IP68 DRY ENCLOSURE (1.0m 24h)</text>
+                                    <text x="360" y="145" fill="#94a3b8" font-size="11">• Dedicated 4S LiFePO4 MPPT</text>
+                                    <text x="360" y="165" fill="#94a3b8" font-size="11">• TPS5430 -> B0505S-1W -> TPS7A20 LDO</text>
+                                    <text x="360" y="185" fill="#94a3b8" font-size="11">• B0505S Load = 21.0mA (10.5% Cap)</text>
+                                    <text x="360" y="205" fill="#94a3b8" font-size="11">• GORE-TEX Hydrophobic Equalizer Vent</text>
+                                </g>
+
+                                <!-- 15W Solar Panel -->
+                                <g id="group-solar" class="interactive-part" data-name="15W Monocrystalline PV Panel" data-desc="Mounted at 25° tilt. Charges 12.8V battery via dedicated 4S MPPT charger.">
+                                    <polygon points="320,40 600,40 580,95 340,95" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                                    <line x1="460" y1="40" x2="460" y2="95" stroke="#38bdf8" stroke-width="1"/>
+                                    <text x="410" y="70" fill="#38bdf8" font-weight="600" font-size="13">15W SOLAR PANEL</text>
+                                </g>
+
+                                <!-- Submerged Stilling Tube & Vented Gauge Transducer -->
+                                <g id="group-manifold" class="interactive-part" data-name="Submerged Stilling Tube & Vented Gauge Transducer" data-desc="Central 90mm slotted stilling tube. Houses pH, Turbidity, DS18B20 Temp, EC, DO, and 316L SS Vented Gauge Pressure Level Transducer.">
+                                    <rect x="420" y="240" width="80" height="220" fill="#334155" opacity="0.85" stroke="#64748b" stroke-width="2"/>
+                                    <line x1="440" y1="360" x2="440" y2="440" stroke="#f43f5e" stroke-width="4"/>
+                                    <line x1="460" y1="360" x2="460" y2="445" stroke="#10b981" stroke-width="4"/>
+                                    <line x1="480" y1="360" x2="480" y2="435" stroke="#a855f7" stroke-width="4"/>
+                                    <rect x="430" y="445" width="20" height="15" rx="3" fill="#38bdf8"/>
+                                    <text x="430" y="320" fill="#cbd5e1" font-size="11">Stilling Tube</text>
+                                </g>
+
+                                <!-- Non-Metallic Debris Guard -->
+                                <g id="group-guard" class="interactive-part" data-name="Non-Metallic Debris Guard" data-desc="Tool-less removable Polypropylene/Nylon 3mm mesh guard. Shields probes from river debris without leaching copper/zinc.">
+                                    <rect x="410" y="440" width="100" height="50" rx="10" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,4"/>
+                                    <text x="390" y="515" fill="#f59e0b" font-weight="600" font-size="12">Non-Metallic Mesh Guard</text>
+                                </g>
+
+                                <!-- SVG Definitions -->
+                                <defs>
+                                    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#0284c7" stop-opacity="0.8"/>
+                                        <stop offset="100%" stop-color="#0369a1" stop-opacity="0.95"/>
+                                    </linearGradient>
+                                    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#64748b"/>
+                                        <stop offset="50%" stop-color="#cbd5e1"/>
+                                        <stop offset="100%" stop-color="#475569"/>
+                                    </linearGradient>
+                                    <linearGradient id="hdpeGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#0f172a"/>
+                                        <stop offset="100%" stop-color="#334155"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Inspector Tooltip Panel -->
+                    <div class="card inspector-card">
+                        <div class="card-header">
+                            <h3>Production Component Inspector</h3>
+                        </div>
+                        <div class="inspector-body" id="part-inspector">
+                            <div class="part-icon-box">
+                                <svg viewBox="0 0 24 24" width="32" height="32" stroke="#38bdf8" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            </div>
+                            <h4 id="inspector-title">Select Component</h4>
+                            <p id="inspector-desc">Hover over any structural or electrical element in the schematic diagram to inspect its exact production engineering specification, materials, and operational function.</p>
+                            
+                            <div class="specs-mini-list" id="inspector-specs">
+                                <div class="spec-row"><span class="label">Static Draft (Theoretical):</span><span class="val">49.2 mm (44.7%)</span></div>
+                                <div class="spec-row"><span class="label">Drag Force @ 2.0m/s:</span><span class="val">170.0 N (17.3 kgf)</span></div>
+                                <div class="spec-row"><span class="label">Pole Bending Stress:</span><span class="val">60.7 MPa (SF = 4.78x)</span></div>
+                                <div class="spec-row"><span class="label">B0505S Load:</span><span class="val">21.0 mA (10.5%)</span></div>
+                                <div class="spec-row"><span class="label">Isolated LDO:</span><span class="val">TPS7A20 Low-Noise</span></div>
+                                <div class="spec-row"><span class="label">Modelled Autonomy:</span><span class="val">46.8 Days (Worst-case)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: LIVE TELEMETRY & TRENDS -->
+            <section class="tab-pane" id="pane-telemetry">
+                <div class="telemetry-summary-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">pH Level</span>
+                        <div class="metric-val-row">
+                            <span class="metric-val" id="val-ph">7.24</span>
+                            <span class="metric-unit">pH</span>
+                        </div>
+                        <span class="metric-status status-good">Optimal (6.5-8.5)</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-label">Turbidity</span>
+                        <div class="metric-val-row">
+                            <span class="metric-val" id="val-turb">14.2</span>
+                            <span class="metric-unit">NTU</span>
+                        </div>
+                        <span class="metric-status status-warn">Moderate Clarity</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-label">Water Temp</span>
+                        <div class="metric-val-row">
+                            <span class="metric-val" id="val-temp">24.8</span>
+                            <span class="metric-unit">°C</span>
+                        </div>
+                        <span class="metric-status status-good">Normal Range</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-label">Dissolved Oxygen</span>
+                        <div class="metric-val-row">
+                            <span class="metric-val" id="val-do">7.82</span>
+                            <span class="metric-unit">mg/L</span>
+                        </div>
+                        <span class="metric-status status-good">Healthy (>6.0)</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-label">Conductivity / TDS</span>
+                        <div class="metric-val-row">
+                            <span class="metric-val" id="val-ec">418</span>
+                            <span class="metric-unit">µS/cm</span>
+                        </div>
+                        <span class="metric-status status-good">Freshwater Normal</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <span class="metric-label">Vented Gauge Depth</span>
+                        <div class="metric-val-row">
+                            <span class="metric-val" id="val-level">1.42</span>
+                            <span class="metric-unit">m</span>
+                        </div>
+                        <span class="metric-status status-good">Normal River Stage</span>
+                    </div>
+                </div>
+
+                <!-- Telemetry Chart Grid -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>pH & Dissolved Oxygen Trends</h3>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="chart-ph-do"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>Turbidity (NTU) & Electrical Conductivity (µS/cm)</h3>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="chart-turb-ec"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: SENSOR HEALTH & BIOFOULING -->
+            <section class="tab-pane" id="pane-health">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Submerged Sensor Array & Biofouling Diagnostic Matrix</h3>
+                        <span class="badge">Inference Engine Active</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Sensor Parameter</th>
+                                    <th>Interface & Topology</th>
+                                    <th>Isolation Status</th>
+                                    <th>Biofouling Suspicion Score</th>
+                                    <th>Diagnostic State</th>
+                                    <th>Last Calibrated</th>
+                                </tr>
+                            </thead>
+                            <tbody id="health-matrix-body">
+                                <tr>
+                                    <td><strong>Water Temperature</strong></td>
+                                    <td>1-Wire Digital (DS18B20)</td>
+                                    <td>Direct Bus (Not Required)</td>
+                                    <td><span class="badge">0.0%</span></td>
+                                    <td><span class="status-pill status-normal">NORMAL</span></td>
+                                    <td>Field Calibrated</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>pH Level</strong></td>
+                                    <td>Isolated ADS1115 (Ch 0)</td>
+                                    <td>TPS5430 -> B0505S -> TPS7A20 LDO</td>
+                                    <td><span class="badge">12.5%</span></td>
+                                    <td><span class="status-pill status-normal">NORMAL</span></td>
+                                    <td>12 Days Ago</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Optical Turbidity</strong></td>
+                                    <td>Analog IR TS-300B</td>
+                                    <td>Power-gated 5V Rail</td>
+                                    <td><span class="badge" id="score-turb">18.0%</span></td>
+                                    <td><span class="status-pill status-normal">NORMAL</span></td>
+                                    <td>30 Days Ago</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Conductivity (EC/TDS)</strong></td>
+                                    <td>Isolated ADS1115 (Ch 1)</td>
+                                    <td>AC Driver -> TPS7A20 LDO</td>
+                                    <td><span class="badge">8.2%</span></td>
+                                    <td><span class="status-pill status-normal">NORMAL</span></td>
+                                    <td>12 Days Ago</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dissolved Oxygen (DO)</strong></td>
+                                    <td>Isolated ADS1115 (Ch 2)</td>
+                                    <td>Galvanic AFE -> TPS7A20 LDO</td>
+                                    <td><span class="badge" id="score-do">24.5%</span></td>
+                                    <td><span class="status-pill status-warn">CALIBRATION_REQUIRED</span></td>
+                                    <td>45 Days Ago</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hydrostatic Water Level</strong></td>
+                                    <td>Isolated ADS1115 (Ch 3)</td>
+                                    <td>316L SS Vented Gauge Transducer</td>
+                                    <td><span class="badge">0.0%</span></td>
+                                    <td><span class="status-pill status-normal">NORMAL</span></td>
+                                    <td>Factory Sealed</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: WQI ANALYSIS ENGINE -->
+            <section class="tab-pane" id="pane-wqi">
+                <div class="wqi-container">
+                    <div class="card wqi-score-card">
+                        <div class="card-header">
+                            <h3>National Sanitation Foundation (NSF-WQI) Score</h3>
+                        </div>
+                        <div class="wqi-score-body">
+                            <div class="score-ring">
+                                <span class="score-num" id="wqi-score-val">84</span>
+                                <span class="score-max">/ 100</span>
+                            </div>
+                            <div class="score-meta">
+                                <h4 class="status-good" id="wqi-status-label">GOOD WATER QUALITY</h4>
+                                <p>Calculated using NSF weighted sub-index curves for pH, DO, Temperature, Turbidity, and TDS.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card wqi-breakdown-card">
+                        <div class="card-header">
+                            <h3>Parameter Sub-Index Weighting Breakdown</h3>
+                        </div>
+                        <div class="subindex-list">
+                            <div class="subindex-row">
+                                <span class="param-name">Dissolved Oxygen (% Saturation)</span>
+                                <div class="progress-bar"><div class="fill" style="width: 92%;"></div></div>
+                                <span class="sub-val">92 / 100 (Weight: 0.17)</span>
+                            </div>
+                            <div class="subindex-row">
+                                <span class="param-name">pH Deviation</span>
+                                <div class="progress-bar"><div class="fill" style="width: 88%;"></div></div>
+                                <span class="sub-val">88 / 100 (Weight: 0.11)</span>
+                            </div>
+                            <div class="subindex-row">
+                                <span class="param-name">Turbidity (NTU)</span>
+                                <div class="progress-bar"><div class="fill" style="width: 76%;"></div></div>
+                                <span class="sub-val">76 / 100 (Weight: 0.08)</span>
+                            </div>
+                            <div class="subindex-row">
+                                <span class="param-name">Total Dissolved Solids (TDS)</span>
+                                <div class="progress-bar"><div class="fill" style="width: 85%;"></div></div>
+                                <span class="sub-val">85 / 100 (Weight: 0.07)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: MICROSD LOGS -->
+            <section class="tab-pane" id="pane-sdlogs">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Local SPI MicroSD Log Buffer (telemetry_log.csv)</h3>
+                        <button class="btn btn-secondary" id="btn-export-csv">Download CSV</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp (UTC)</th>
+                                    <th>Boot Count</th>
+                                    <th>Temp (°C)</th>
+                                    <th>pH</th>
+                                    <th>Turb (NTU)</th>
+                                    <th>EC (µS/cm)</th>
+                                    <th>DO (mg/L)</th>
+                                    <th>Vented Depth (m)</th>
+                                    <th>Battery (V)</th>
+                                    <th>Biofouling %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sd-log-body">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: MODELLED AUTONOMY & POLE STRESS -->
+            <section class="tab-pane" id="pane-config">
+                <div class="config-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Modelled Power Derating & Hydrodynamic Stress Calculator</h3>
+                        </div>
+                        <div class="config-form">
+                            <div class="form-group">
+                                <label>Nominal Battery Energy (Wh)</label>
+                                <input type="number" id="cfg-battery" value="76.8" step="1">
+                                <span class="help-text">12.8V × 6.0Ah = 76.8 Wh (4S LiFePO4)</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Usable SOC Window Limit (%)</label>
+                                <input type="number" id="cfg-soc" value="85" step="1">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Buck Regulator Efficiency (%)</label>
+                                <input type="number" id="cfg-eff" value="92" step="1">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Cold Temp / Aging Derating (%)</label>
+                                <input type="number" id="cfg-temp-derate" value="85" step="1">
+                            </div>
+
+                            <div class="results-box">
+                                <div class="result-row">
+                                    <span>Effective Usable Energy:</span>
+                                    <strong id="calc-eff-energy">51.05 Wh</strong>
+                                </div>
+                                <div class="result-row">
+                                    <span>50mm OD Pole Bending Stress @ 2.0m/s:</span>
+                                    <strong style="color:#38bdf8;">60.7 MPa (SF = 4.78x)</strong>
+                                </div>
+                                <div class="result-row">
+                                    <span>Isolated Domain B0505S Load:</span>
+                                    <strong style="color:#10b981;">21.0 mA (10.5% Cap)</strong>
+                                </div>
+                                <div class="result-row highlight">
+                                    <span>Modelled Worst-Case Autonomy:</span>
+                                    <strong id="calc-autonomy" style="color:#10b981;">46.8 Days (Pending Verification)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

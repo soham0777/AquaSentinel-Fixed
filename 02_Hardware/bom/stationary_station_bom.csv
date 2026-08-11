@@ -1,0 +1,30 @@
+Category,Item Description,Manufacturer / Part No,Qty,Unit Cost (USD),Total Cost (USD),Supplier / Notes
+Mechanical,HDPE Pipe 110mm OD x 1.2m Pontoons,Custom Extruded HDPE,2,18.00,36.00,Theoretical Draft 49.2mm (44.7%)
+Mechanical,Aluminium Profile Cross-Frame 2040,OpenBuilds 2040 Anodized,4,6.50,26.00,T-Slot Extrusion Frame
+Mechanical,316L Stainless Steel Guide Pole 50mm x 2m,Rigid 316L SS Tube,1,32.00,32.00,Bending Stress 60.7 MPa (SF 4.78x)
+Mechanical,Anti-Rotation Sliding Carriage Block,Custom Delrin / PTFE Machined,1,24.00,24.00,4x 316 SS Sealed Bearings
+Mechanical,316L SS Mechanical Hard Stop Clamps,Split Shaft Clamp + EPDM Rubber,2,6.50,13.00,Top & Bottom Travel Limits
+Mechanical,Sacrificial Delrin Shear Pin Kit,6mm Delrin Shear Pins,1,3.30,3.30,Breakaway Flood Protection
+Mechanical,Non-Metallic Debris Guard Mesh (Polypropylene),Nylon/PP 3mm Mesh Sleeve,1,8.50,8.50,Tool-less Twist-Lock Bayonet
+Enclosure,IP68 Waterproof Sealed Diecast Enclosure,Polycarbonate Clear Lid NEMA 4X,1,19.00,19.00,1.0m 24h Immersion Rated
+Enclosure,GORE-TEX Protective Enclosure Vent Membrane,Gore Protective Vents M12,1,4.50,4.50,Hydrophobic Pressure Equalizer
+Power,12.8V 6.0Ah LiFePO4 Battery Pack,4S LiFePO4 with 4S BMS,1,34.00,34.00,76.8 Wh Nominal Energy
+Power,15W 18V Monocrystalline Solar Panel,Solaria 15W Rigid Panel,1,22.00,22.00,Tempered Glass UV Resistant
+Power,Dedicated 4S LiFePO4 MPPT Solar Charger Board,Custom 4S MPPT (14.6V Charge),1,11.50,11.50,14.6V Absorption / 13.8V Float
+Power,TPS5430 Primary 5.0V 3.0A Buck Regulator Board,TI TPS5430 Buck + 470uF Cap,1,5.50,5.50,Oscilloscope Verification Target
+Electronics,ESP32-S3 WROOM-1 Microcontroller Board,Espressif ESP32-S3-N8R8,1,4.80,4.80,Dual Core 240MHz RTC BLE WiFi
+Electronics,MicroSD Card Shield SPI Board,Generic MicroSD Slot,1,1.50,1.50,Local Data Buffer Storage
+Electronics,ISO1540 Isolated I2C Digital Isolator,Texas Instruments ISO1540BD,1,2.80,2.80,2500Vrms Dual Channel
+Electronics,B0505S-1W 5V-to-5V Isolated DC/DC,Mornsun B0505S-1W,1,2.20,2.20,21.0mA Load (10.5% Capacity)
+Electronics,TPS7A20 Ultra-Low-Noise 3.3V LDO,Texas Instruments TPS7A20,1,1.80,1.80,Precision Isolated Reference Rail
+Electronics,ADS1115 16-Bit I2C ADC Board,TI ADS1115 IDG,1,3.20,3.20,Programmable Gain Amp
+Sensors,Sealed Combination pH Probe & AFE Board,DFRobot SEN0161 / Industrial BNC,1,18.50,18.50,Gel Electrolyte Pro Probe
+Sensors,Optical Turbidity Sensor Module TS-300B,TS-300B Nephelometric,1,11.00,11.00,850nm Infrared Scattering
+Sensors,DS18B20 Waterproof Temperature Sensor,Maxim DS18B20 1-Wire,1,2.50,2.50,Stainless Steel 1m Cable
+Sensors,Electrical Conductivity (EC/TDS) Probe K=1.0,DFRobot DFR0300 Analog EC,1,22.00,22.00,Graphite 2-Electrode
+Sensors,Galvanic Dissolved Oxygen (DO) Probe,DFRobot SEN0237 DO Kit,1,38.00,38.00,Galvanic Membrane Probe
+Sensors,Submerged Vented Gauge Hydrostatic Transducer,316L SS Vented 0-5m Transducer,1,26.00,26.00,Integrated Barometric Vent
+Telemetry,SX1262 LoRaWAN Transceiver Module,Heltec / Semtech SX1262,1,8.50,8.50,868/915MHz Long Range
+Telemetry,SIM7080G LTE-M / NB-IoT Cellular Module,SIMCom SIM7080G,1,14.00,14.00,Global Bands LTE
+Hardware,316 SS Fasteners / Brackets / Cable Glands,Assorted M5/M6 Hardware + PG9/11,1,14.00,14.00,Marine Grade Stainless Steel
+TOTAL,AquaSentinel-Fixed V1 Bill of Materials,--,--,--,373.60,Production Engineering Frozen
