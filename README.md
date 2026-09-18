@@ -70,6 +70,22 @@ All processing microcontrollers, solar MPPT controllers, and LiFePO4 batteries a
 
 ---
 
+## 🖼️ Visual Overview
+
+<div align="center">
+
+<img src="Presentation_Assets/02_System_Workflow_Diagram.jpg" width="95%" alt="System workflow: solar and LiFePO4 power, ESP32 edge node, submerged sensors, SD and LTE logging, web dashboard"/>
+
+*End-to-end workflow: solar power → ESP32 edge node → submerged sensors → SD failover log / LTE gateway → real-time dashboard.*
+
+<img src="Presentation_Assets/01_CAD_Concept_Sketch.png" width="95%" alt="2D CAD schematic of the stationary buoyant monitoring station"/>
+
+*2D CAD schematic (WQMS-001-C): guide pole, Delrin collar, twin HDPE pontoons, IP68 electronics box and slotted sensor sonde tube.*
+
+</div>
+
+---
+
 ## ⭐ Core Innovations & Engineering Breakthroughs
 
 | Innovation Layer | Engineering Feature & Technical Spec | Impact & Advantage |
