@@ -6,13 +6,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: ESP32-S3](https://img.shields.io/badge/Platform-ESP32--S3-orange.svg)](https://www.espressif.com/)
 [![Hardware: 316L SS + HDPE](https://img.shields.io/badge/Hardware-316L_SS_%2B_HDPE-brightgreen.svg)]()
-[![Status: Production Frozen](https://img.shields.io/badge/Status-Production_Frozen_V1-success.svg)]()
+[![Status: earlier design](https://img.shields.io/badge/Status-earlier_design-lightgrey.svg)](https://github.com/soham0777/AquaSentinel)
 
 > **One-Line Concept**: *“A pole-anchored, buoyant water-quality monitoring station that floats at the water surface without propulsion.”*
 
 [**Explore Digital Twin Dashboard**](05_Dashboard/index.html) • [**Build & Assembly Guide**](BUILD_GUIDE.md) • [**Presentation Kit**](Presentation_Assets/)
 
 </div>
+
+> **This is an earlier design (August 2026).** The project continued as [AquaSentinel](https://github.com/soham0777/AquaSentinel), which replaced the ESP32 node with a Raspberry Pi and an Arduino Nano sensor hub and went to the AAKRUTI 2026 India Finale. This repository is kept for the design history.
 
 ---
 
