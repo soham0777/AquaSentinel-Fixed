@@ -74,9 +74,16 @@ All processing microcontrollers, solar MPPT controllers, and LiFePO4 batteries a
 
 ## 🖼️ Visual Overview
 
-<div align="center">
+```mermaid
+flowchart LR
+    P["☀️ Solar panel<br/>12 V LiFePO4 battery"] --> E["ESP32 edge node<br/>reads and checks"]
+    S["Submerged sensors<br/>pH · turbidity · EC · temp · level"] --> E
+    E --> L["microSD log<br/>(SPI, failover)"]
+    E --> G["LTE-M / NB-IoT<br/>gateway"]
+    G --> D["Web telemetry<br/>dashboard"]
+```
 
-<img src="Presentation_Assets/02_System_Workflow_Diagram.jpg" width="95%" alt="System workflow: solar and LiFePO4 power, ESP32 edge node, submerged sensors, SD and LTE logging, web dashboard"/>
+<div align="center">
 
 *End-to-end workflow: solar power → ESP32 edge node → submerged sensors → SD failover log / LTE gateway → real-time dashboard.*
 
